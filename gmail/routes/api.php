@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthentificationControleur;
+use App\Http\Controllers\MessageControleur;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +14,16 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::post('/inscription', [AuthentificationControleur::class, 'inscription']);
+Route::post('/connexion', [AuthentificationControleur::class, 'connexion']);
+
+Route::middleware('auth:sanctum')->group(function() {
+    Route::post('/messages', [MessageControleur::class, 'envoyer']);
+    Route::get('/messages/envoi', [MessageControleur::class, 'envoi']);
+    Route::get('/messages/reception', [MessageControleur::class, 'reception']);
+
 });
+
+
+
+

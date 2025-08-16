@@ -2,32 +2,24 @@
 
 namespace App\Models;
 
-use GuzzleHttp\Psr7\Message;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-class Utilisateur extends Model
+class Utilisateur extends Authenticatable
 {
-    use HasFactory;
+    use HasApiTokens, Notifiable;
 
-    protected $table = 'utilisateurs'; // obligatoire si tu n'utilises pas le pluriel anglais
+    protected $table = 'utilisateurs';
 
-    protected $fillable = ['nom', 'prenom', 'date_de_naissance', 'numero_telephone', 'email', 'mot_de_passe',];
+    protected $fillable = [
+        'nom',
+        'prenom',
+        'date_de_naissance',
+        'numero_telephone',
+        'email',
+        'mot_de_passe'
+    ];
 
-    //Relation : messages envoyés
-    public function messagesEnvoyes()
-    {
-        return $this->hasMany(Message::class, 'expediteur_id');
-    }
-
-    //Relation : messages reçus (via table pivot)
-    public function messagesRecus()
-    {
-        return $this->belongsToMany(
-            Message::class,
-            'destinataires_emails',
-            'utilisateur_id', // Clé étrangère de ce modèle
-            'email_id'         // Clé étrangère du modèle lié
-        );
-    }
+    protected $hidden = ['mot_de_passe'];
 }
